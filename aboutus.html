@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MediCore Hospital Management System</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafd;
+            color: #1a2b3f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* navigation (consistent with homepage) */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #0066b4;
+            background: white;
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: 0 10px 20px -8px rgba(0,102,180,0.2);
+        }
+
+        .logo span {
+            font-weight: 700;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            color: #0b2b4a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-weight: 500;
+            color: #2c3e5c;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #0066b4;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e2a41;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #0066b4;
+            color: #0066b4;
+        }
+
+        .btn-primary {
+            background: #0066b4;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 16px -6px rgba(0,102,180,0.4);
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #004b8f;
+        }
+
+        /* page header */
+        .page-header {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #0a1c32;
+            margin-bottom: 16px;
+        }
+
+        .page-header .breadcrumb {
+            color: #5c6f8c;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: #0066b4;
+            text-decoration: none;
+        }
+
+        /* about intro section */
+        .about-intro {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            margin: 60px 0 80px;
+            flex-wrap: wrap;
+        }
+
+        .intro-text {
+            flex: 1 1 400px;
+        }
+
+        .intro-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0b2b4a;
+            margin-bottom: 25px;
+        }
+
+        .intro-text h2 span {
+            color: #0066b4;
+            border-bottom: 4px solid rgba(0,102,180,0.2);
+        }
+
+        .intro-text p {
+            font-size: 1.2rem;
+            color: #364d6b;
+            margin-bottom: 25px;
+        }
+
+        .intro-highlight {
+            background: #eaf2fb;
+            padding: 20px 28px;
+            border-radius: 28px;
+            margin-top: 30px;
+            border-left: 6px solid #0066b4;
+        }
+
+        .intro-highlight p {
+            margin: 0;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .intro-image {
+            flex: 1 1 400px;
+            background: #d6e8ff;
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 25px 35px -18px #1e4f7a;
+            text-align: center;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(145deg, #c1dcff, #ecf5ff);
+            border-radius: 30px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0066b4;
+            font-size: 7rem;
+            border: 2px solid white;
+        }
+
+        /* mission vision */
+        .mission-vision {
+            display: flex;
+            gap: 30px;
+            margin: 70px 0;
+            flex-wrap: wrap;
+        }
+
+        .mission-card {
+            background: white;
+            flex: 1 1 280px;
+            padding: 40px 35px;
+            border-radius: 40px;
+            box-shadow: 0 15px 25px -10px rgba(0,55,100,0.06);
+            border: 1px solid #eaf0f8;
+            transition: transform 0.2s;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .mission-icon {
+            background: #e2efff;
+            width: 70px;
+            height: 70px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #0066b4;
+            margin-bottom: 28px;
+        }
+
+        .mission-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .mission-card p {
+            color: #3a5470;
+            font-size: 1.1rem;
+        }
+
+        /* timeline / story */
+        .story-section {
+            margin: 90px 0 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0b2b4a;
+        }
+
+        .section-title p {
+            color: #546e8a;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 12px auto 0;
+        }
+
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #b2d4ff, #0066b4, #b2d4ff, transparent);
+            z-index: 0;
+        }
+
+        .timeline-item {
+            background: white;
+            border-radius: 36px;
+            padding: 30px 25px;
+            flex: 1 1 180px;
+            text-align: center;
+            box-shadow: 0 20px 30px -12px rgba(0,60,120,0.1);
+            position: relative;
+            z-index: 2;
+            border: 1px solid white;
+        }
+
+        .year {
+            background: #0066b4;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            padding: 8px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 3px solid white;
+            box-shadow: 0 6px 0 #004182;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .timeline-item p {
+            color: #3e5674;
+        }
+
+        /* leadership team */
+        .team-section {
+            margin: 100px 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 36px;
+            padding: 30px 25px 25px;
+            text-align: center;
+            box-shadow: 0 15px 25px -12px rgba(0,0,0,0.04);
+            border: 1px solid #e5effa;
+            transition: all 0.2s;
+        }
+
+        .team-card:hover {
+            box-shadow: 0 25px 35px -16px #0066b450;
+        }
+
+        .avatar {
+            background: #d3e5ff;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #1f5288;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #b5d0f0;
+        }
+
+        .team-card h4 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .team-card .role {
+            color: #0066b4;
+            font-weight: 600;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .team-card p {
+            color: #445e7e;
+            font-size: 0.95rem;
+            padding: 0 8px;
+        }
+
+        /* stats / impact */
+        .stats-bar {
+            background: #0b2b4a;
+            border-radius: 60px;
+            padding: 50px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            margin: 70px 0;
+            color: white;
+            background-image: radial-gradient(circle at 0% 30%, #264d73, #0a1e34);
+        }
+
+        .stat-block {
+            text-align: center;
+        }
+
+        .stat-block .number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .stat-block .label {
+            font-size: 1.2rem;
+            color: #bfd9ff;
+        }
+
+        /* footer */
+        .footer {
+            background: white;
+            border-radius: 40px 40px 0 0;
+            padding: 48px 0 24px;
+            margin-top: 70px;
+            box-shadow: 0 -10px 30px -10px rgba(0,0,0,0.02);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col p {
+            color: #456184;
+            margin: 20px 0 20px;
+            max-width: 260px;
+        }
+
+        .social-icons i {
+            font-size: 1.4rem;
+            margin-right: 18px;
+            color: #2f5275;
+            transition: color 0.2s;
+        }
+
+        .social-icons i:hover {
+            color: #0066b4;
+        }
+
+        .footer-col h5 {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            color: #0b2b4a;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: #456184;
+        }
+
+        .footer-col a:hover {
+            color: #0066b4;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            color: #6b84a2;
+            border-top: 1px solid #dde7f2;
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 22px;
+            }
+            .timeline::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- navigation (same as homepage) -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hospital-user"></i>
+                <span>MediCore</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#" class="active">About</a>
+                <a href="#">Patients</a>
+                <a href="#">Doctors</a>
+                <a href="#">Appointments</a>
+                <a href="#">Billing</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-outline">Log in</button>
+                <button class="btn-primary">Get started</button>
+            </div>
+        </nav>
+
+        <!-- page header / breadcrumb -->
+        <div class="page-header">
+            <h1>About MediCore</h1>
+            <div class="breadcrumb">
+                <a href="#">Home</a> / About Us
+            </div>
+        </div>
+
+        <!-- about intro -->
+        <div class="about-intro">
+            <div class="intro-text">
+                <h2>We're on a mission to <span>simplify healthcare</span> operations</h2>
+                <p>MediCore was founded by healthcare professionals and technologists who experienced firsthand the chaos of fragmented hospital systems. We build software that gives clinicians more time with patients and administrators peace of mind.</p>
+                <p>Today, our platform supports over 200 hospitals and 45,000+ healthcare providers across 12 countries — from small private clinics to large teaching hospitals.</p>
+                <div class="intro-highlight">
+                    <p><i class="fas fa-quote-left" style="color: #0066b4; margin-right: 6px;"></i> 
+                    We believe that great technology should feel invisible — so doctors can focus on what really matters.
+                    </p>
+                </div>
+            </div>
+            <div class="intro-image">
+                <div class="image-placeholder">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- mission & vision cards -->
+        <div class="mission-vision">
+            <div class="mission-card">
+                <div class="mission-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>Our mission</h3>
+                <p>To eliminate administrative burden in healthcare through intelligent, unified software — making patient care safer and hospitals more efficient.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon"><i class="fas fa-eye"></i></div>
+                <h3>Our vision</h3>
+                <p>A world where every healthcare professional can practice at the top of their license, supported by seamless data and workflows.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                <h3>Our values</h3>
+                <p>Integrity, patient-centricity, innovation, and resilience — they guide every feature we build and every decision we make.</p>
+            </div>
+        </div>
+
+        <!-- story timeline -->
+        <div class="story-section">
+            <div class="section-title">
+                <h2>Our journey</h2>
+                <p>From a simple idea to a platform trusted by leading medical institutions.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="year">2018</span>
+                    <h4>Foundation</h4>
+                    <p>MediCore started in a small Boston office with 5 engineers and 2 doctors.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year">2020</span>
+                    <h4>First 50 hospitals</h4>
+                    <p>Adopted by regional health networks; launched EHR and scheduling modules.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year">2022</span>
+                    <h4>International</h4>
+                    <p>Expanded to Europe and Asia, with multilingual support and local compliance.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="year">2025</span>
+                    <h4>AI-driven insights</h4>
+                    <p>Introduced predictive analytics for bed management and patient flow.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- leadership team -->
+        <div class="team-section">
+            <div class="section-title">
+                <h2>Leadership with heart</h2>
+                <p>Meet the people behind MediCore.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                    <h4>Dr. Sarah Chen</h4>
+                    <div class="role">CEO & Co-founder</div>
+                    <p>Former pediatrician, led digital transformation at Mass General. Passionate about clinician well-being.</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar"><i class="fas fa-user-md"></i></div>
+                    <h4>James Okafor</h4>
+                    <div class="role">CTO & Co-founder</div>
+                    <p>Health tech architect, previously at Epic and Cerner. Builder of scalable, secure platforms.</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar"><i class="fas fa-user-nurse"></i></div>
+                    <h4>Elena Voss</h4>
+                    <div class="role">Chief Product Officer</div>
+                    <p>Nurse turned product leader. Ensures every feature truly helps clinicians and staff.</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                    <h4>Michael Torres</h4>
+                    <div class="role">VP of Customer Success</div>
+                    <p>Ensures hospitals go live smoothly and get maximum value from day one.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- stats block -->
+        <div class="stats-bar">
+            <div class="stat-block">
+                <div class="number">200+</div>
+                <div class="label">hospitals</div>
+            </div>
+            <div class="stat-block">
+                <div class="number">45k+</div>
+                <div class="label">providers</div>
+            </div>
+            <div class="stat-block">
+                <div class="number">12</div>
+                <div class="label">countries</div>
+            </div>
+            <div class="stat-block">
+                <div class="number">99.9%</div>
+                <div class="label">uptime</div>
+            </div>
+            <div class="stat-block">
+                <div class="number">24/7</div>
+                <div class="label">support</div>
+            </div>
+        </div>
+
+        <!-- footer (consistent) -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 0;">
+                        <i class="fas fa-hospital-user" style="font-size: 1.8rem;"></i>
+                        <span style="font-size: 1.5rem;">MediCore</span>
+                    </div>
+                    <p>Modern, secure, and intuitive hospital management system.</p>
+                    <div class="social-icons">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-x-twitter"></i>
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Platform</h5>
+                    <ul>
+                        <li><a href="#">EHR</a></li>
+                        <li><a href="#">Scheduling</a></li>
+                        <li><a href="#">Billing</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Subscribe</h5>
+                    <p>Product news and resources.</p>
+                    <div class="newsletter-input" style="display:flex; background:#f1f6fd; border-radius:60px; padding:6px 6px 6px 20px;">
+                        <input type="email" placeholder="Email address" style="border:none; background:transparent; padding:12px 0; flex:1; outline:none;">
+                        <button style="background:#0066b4; border:none; border-radius:50px; padding:12px 24px; color:white; font-weight:600; cursor:pointer;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 MediCore Health Systems. All rights reserved.  |  HIPAA ready · GDPR compliant
+            </div>
+        </footer>
+    </div>
+    <!-- spacer -->
+    <div style="height: 20px;"></div>
+</body>
+</html>

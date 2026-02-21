@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MediCore Hospital Management System</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f5f9ff;
+            color: #1a2b3f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* navigation (consistent) */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #0066b4;
+            background: white;
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: 0 10px 20px -8px rgba(0,102,180,0.2);
+        }
+
+        .logo span {
+            font-weight: 700;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            color: #0b2b4a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-weight: 500;
+            color: #2c3e5c;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #0066b4;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e2a41;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #0066b4;
+            color: #0066b4;
+        }
+
+        .btn-primary {
+            background: #0066b4;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 16px -6px rgba(0,102,180,0.4);
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #004b8f;
+        }
+
+        /* page header */
+        .page-header {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #0a1c32;
+            margin-bottom: 16px;
+        }
+
+        .page-header .breadcrumb {
+            color: #5c6f8c;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: #0066b4;
+            text-decoration: none;
+        }
+
+        /* contact intro */
+        .contact-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 20px auto 50px;
+        }
+
+        .contact-intro h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0b2b4a;
+        }
+
+        .contact-intro p {
+            font-size: 1.2rem;
+            color: #364d6b;
+        }
+
+        /* contact grid (form + info) */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .contact-form {
+            flex: 2 1 500px;
+            background: white;
+            border-radius: 40px;
+            padding: 48px 42px;
+            box-shadow: 0 25px 40px -20px rgba(0,50,100,0.2);
+            border: 1px solid #e0ecfe;
+        }
+
+        .contact-form h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #0b2b4a;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 200px;
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1f3d5a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1.5px solid #d4e0f0;
+            border-radius: 24px;
+            font-size: 1rem;
+            background: #fafcff;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0066b4;
+            box-shadow: 0 0 0 4px rgba(0,102,180,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .submit-btn {
+            background: #0066b4;
+            border: none;
+            padding: 18px 42px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 12px 20px -10px #0066b4;
+            border: 1px solid white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #004b8f;
+            transform: scale(1.02);
+        }
+
+        .contact-info {
+            flex: 1 1 300px;
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 48px 36px;
+            box-shadow: 0 25px 40px -20px rgba(0,50,100,0.15);
+            border: 1px solid #d9e9ff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 38px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            background: #e5f0ff;
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #0066b4;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-content p {
+            color: #3d5f83;
+            margin-bottom: 4px;
+        }
+
+        .info-content a {
+            color: #0066b4;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .info-content a:hover {
+            text-decoration: underline;
+        }
+
+        .social-contact {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 2px dashed #caddf0;
+        }
+
+        .social-contact h5 {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+        }
+
+        .social-icons-large i {
+            font-size: 2rem;
+            margin-right: 22px;
+            color: #2f5275;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .social-icons-large i:hover {
+            color: #0066b4;
+        }
+
+        /* locations section */
+        .locations-section {
+            margin: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0b2b4a;
+        }
+
+        .section-title p {
+            color: #546e8a;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 12px auto 0;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .location-card {
+            background: white;
+            border-radius: 36px;
+            padding: 36px 28px;
+            box-shadow: 0 15px 25px -10px rgba(0,45,80,0.06);
+            border: 1px solid #e4efff;
+            transition: 0.15s;
+        }
+
+        .location-card:hover {
+            transform: translateY(-6px);
+            border-color: #99bdff;
+        }
+
+        .location-card i {
+            font-size: 2.4rem;
+            color: #0066b4;
+            margin-bottom: 22px;
+            background: #e2efff;
+            padding: 18px;
+            border-radius: 60px;
+        }
+
+        .location-card h4 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .location-card p {
+            color: #2d5177;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .location-card .phone {
+            font-weight: 600;
+            margin-top: 16px;
+            color: #0066b4;
+        }
+
+        /* support channels */
+        .support-channels {
+            background: #e6f0fe;
+            border-radius: 60px;
+            padding: 50px 40px;
+            margin: 70px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            gap: 30px;
+        }
+
+        .channel-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 18px 36px;
+            border-radius: 120px;
+            box-shadow: 0 8px 14px rgba(0,60,110,0.08);
+        }
+
+        .channel-item i {
+            font-size: 2.2rem;
+            color: #0066b4;
+        }
+
+        .channel-item span {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* FAQ teaser */
+        .faq-teaser {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .faq-teaser h3 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .faq-teaser p {
+            font-size: 1.2rem;
+            color: #3b5c82;
+        }
+
+        .faq-link {
+            display: inline-block;
+            margin-top: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0066b4;
+            text-decoration: none;
+            border-bottom: 2px solid #b5d6ff;
+        }
+
+        /* footer */
+        .footer {
+            background: white;
+            border-radius: 40px 40px 0 0;
+            padding: 48px 0 24px;
+            margin-top: 70px;
+            box-shadow: 0 -10px 30px -10px rgba(0,0,0,0.02);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col p {
+            color: #456184;
+            margin: 20px 0 20px;
+            max-width: 260px;
+        }
+
+        .social-icons i {
+            font-size: 1.4rem;
+            margin-right: 18px;
+            color: #2f5275;
+            transition: color 0.2s;
+        }
+
+        .social-icons i:hover {
+            color: #0066b4;
+        }
+
+        .footer-col h5 {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            color: #0b2b4a;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: #456184;
+        }
+
+        .footer-col a:hover {
+            color: #0066b4;
+        }
+
+        .newsletter-input {
+            display: flex;
+            background: #f1f6fd;
+            border-radius: 60px;
+            padding: 6px 6px 6px 20px;
+            margin-top: 16px;
+        }
+
+        .newsletter-input input {
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            flex: 1;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .newsletter-input button {
+            background: #0066b4;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            color: #6b84a2;
+            border-top: 1px solid #dde7f2;
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 22px;
+            }
+            .support-channels {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hospital-user"></i>
+                <span>MediCore</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Departments</a>
+                <a href="#" class="active">Contact</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-outline">Log in</button>
+                <button class="btn-primary">Get started</button>
+            </div>
+        </nav>
+
+        <!-- page header -->
+        <div class="page-header">
+            <h1>Contact Us</h1>
+            <div class="breadcrumb">
+                <a href="#">Home</a> / Contact
+            </div>
+        </div>
+
+        <!-- intro -->
+        <div class="contact-intro">
+            <h2>We're here to help</h2>
+            <p>Have questions about implementation, pricing, or integration? Reach out to our team — we'll respond within one business day.</p>
+        </div>
+
+        <!-- main contact area: form + info -->
+        <div class="contact-grid">
+            <!-- contact form -->
+            <div class="contact-form">
+                <h3>Send a message</h3>
+                <form action="#" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First name *</label>
+                            <input type="text" id="first-name" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last name *</label>
+                            <input type="text" id="last-name" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Work email *</label>
+                        <input type="email" id="email" placeholder="john.doe@hospital.org" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital">Hospital / Organization</label>
+                        <input type="text" id="hospital" placeholder="e.g., St. Mary's Medical Center">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">I'm interested in *</label>
+                        <select id="interest" required>
+                            <option value="" disabled selected>Select an option</option>
+                            <option>General inquiry</option>
+                            <option>Demo / walkthrough</option>
+                            <option>Pricing & licensing</option>
+                            <option>Technical support</option>
+                            <option>Partnership opportunity</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" placeholder="Tell us about your hospital's needs..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send message <i class="fas fa-paper-plane" style="margin-left: 8px;"></i></button>
+                </form>
+            </div>
+
+            <!-- contact info sidebar -->
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="info-content">
+                        <h4>Call us</h4>
+                        <p><a href="tel:+18885551234">+1 (888) 555-1234</a></p>
+                        <p>Mon-Fri, 8am – 8pm ET</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-content">
+                        <h4>Email</h4>
+                        <p><a href="mailto:hello@medicore.com">hello@medicore.com</a></p>
+                        <p>Support: <a href="mailto:support@medicore.com">support@medicore.com</a></p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-comment-dots"></i></div>
+                    <div class="info-content">
+                        <h4>Live chat</h4>
+                        <p>Chat with our team (real humans)</p>
+                        <p><a href="#">Start chat <i class="fas fa-arrow-right"></i></a></p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-content">
+                        <h4>Support hours</h4>
+                        <p>24/7 emergency support</p>
+                        <p>Standard: 8am–8pm ET</p>
+                    </div>
+                </div>
+
+                <!-- social -->
+                <div class="social-contact">
+                    <h5>Follow us</h5>
+                    <div class="social-icons-large">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-x-twitter"></i>
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- support channels quick bar -->
+        <div class="support-channels">
+            <div class="channel-item"><i class="fas fa-headset"></i> <span>24/7 technical support</span></div>
+            <div class="channel-item"><i class="fas fa-calendar-check"></i> <span>Live demo booking</span></div>
+            <div class="channel-item"><i class="fas fa-file-signature"></i> <span>Implementation specialists</span></div>
+        </div>
+
+        <!-- locations / offices -->
+        <div class="locations-section">
+            <div class="section-title">
+                <h2>Our locations</h2>
+                <p>Regional offices to serve you better.</p>
+            </div>
+            <div class="locations-grid">
+                <div class="location-card">
+                    <i class="fas fa-map-pin"></i>
+                    <h4>Boston (HQ)</h4>
+                    <p>100 Summer Street, Suite 300<br>Boston, MA 02110</p>
+                    <p><i class="fas fa-phone" style="color:#0066b4;"></i> +1 (617) 555-9800</p>
+                </div>
+                <div class="location-card">
+                    <i class="fas fa-map-pin"></i>
+                    <h4>London</h4>
+                    <p>30 St Mary Axe<br>London, EC3A 8BF, UK</p>
+                    <p><i class="fas fa-phone" style="color:#0066b4;"></i> +44 20 7946 0123</p>
+                </div>
+                <div class="location-card">
+                    <i class="fas fa-map-pin"></i>
+                    <h4>Singapore</h4>
+                    <p>3 Fraser Street, DUO Tower<br>Singapore 189352</p>
+                    <p><i class="fas fa-phone" style="color:#0066b4;"></i> +65 6222 3344</p>
+                </div>
+                <div class="location-card">
+                    <i class="fas fa-map-pin"></i>
+                    <h4>Dubai</h4>
+                    <p>Level 14, Boulevard Plaza<br>Downtown Dubai, UAE</p>
+                    <p><i class="fas fa-phone" style="color:#0066b4;"></i> +971 4 567 8901</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ teaser -->
+        <div class="faq-teaser">
+            <h3>Frequently asked questions</h3>
+            <p>Find quick answers about implementation, pricing, and integration.</p>
+            <a href="#" class="faq-link">Visit our FAQ <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- footer -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 0;">
+                        <i class="fas fa-hospital-user" style="font-size: 1.8rem;"></i>
+                        <span style="font-size: 1.5rem;">MediCore</span>
+                    </div>
+                    <p>Modern, secure, and intuitive hospital management system.</p>
+                    <div class="social-icons">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-x-twitter"></i>
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Platform</h5>
+                    <ul>
+                        <li><a href="#">EHR</a></li>
+                        <li><a href="#">Scheduling</a></li>
+                        <li><a href="#">Billing</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Subscribe</h5>
+                    <p>Product news and resources.</p>
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Email address">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 MediCore Health Systems. All rights reserved.  |  HIPAA ready · GDPR compliant
+            </div>
+        </footer>
+    </div>
+    <!-- spacer -->
+    <div style="height: 20px;"></div>
+</body>
+</html>

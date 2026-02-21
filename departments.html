@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | MediCore Hospital Management System</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f5f9ff;
+            color: #1a2b3f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* navigation (consistent) */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #0066b4;
+            background: white;
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: 0 10px 20px -8px rgba(0,102,180,0.2);
+        }
+
+        .logo span {
+            font-weight: 700;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            color: #0b2b4a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-weight: 500;
+            color: #2c3e5c;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #0066b4;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e2a41;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #0066b4;
+            color: #0066b4;
+        }
+
+        .btn-primary {
+            background: #0066b4;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 16px -6px rgba(0,102,180,0.4);
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #004b8f;
+        }
+
+        /* page header */
+        .page-header {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #0a1c32;
+            margin-bottom: 16px;
+        }
+
+        .page-header .breadcrumb {
+            color: #5c6f8c;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: #0066b4;
+            text-decoration: none;
+        }
+
+        /* departments intro */
+        .dept-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 20px auto 50px;
+        }
+
+        .dept-intro h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0b2b4a;
+        }
+
+        .dept-intro p {
+            font-size: 1.2rem;
+            color: #364d6b;
+        }
+
+        /* quick stats */
+        .quick-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0 60px;
+        }
+
+        .stat-badge {
+            background: white;
+            padding: 16px 32px;
+            border-radius: 80px;
+            box-shadow: 0 8px 18px -8px rgba(0,60,130,0.12);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border: 1px solid #e0edfe;
+        }
+
+        .stat-badge i {
+            color: #0066b4;
+            font-size: 2rem;
+        }
+
+        /* department categories tabs (visual) */
+        .dept-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 40px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid #cfdff0;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2d4d75;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: #0066b4;
+            color: white;
+            border-color: #0066b4;
+            box-shadow: 0 12px 20px -12px #0066b4;
+        }
+
+        /* departments grid */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin: 50px 0;
+        }
+
+        .dept-card {
+            background: white;
+            border-radius: 36px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 30px -12px rgba(0,60,110,0.06);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0,102,180,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 32px 40px -18px #0066b480;
+            border-color: #a0c8ff;
+        }
+
+        .dept-icon {
+            background: #e5f0ff;
+            width: 80px;
+            height: 80px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #0066b4;
+            margin-bottom: 24px;
+            transition: 0.2s;
+        }
+
+        .dept-card:hover .dept-icon {
+            background: #0066b4;
+            color: white;
+        }
+
+        .dept-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .head-doctor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0066b4;
+            font-weight: 500;
+            margin: 8px 0 16px;
+            font-size: 1rem;
+        }
+
+        .head-doctor i {
+            font-size: 1.2rem;
+        }
+
+        .dept-description {
+            color: #3f5b7a;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .dept-features {
+            list-style: none;
+            margin: 16px 0 20px;
+        }
+
+        .dept-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2b4b70;
+            font-size: 0.95rem;
+        }
+
+        .dept-features i {
+            color: #0066b4;
+            width: 20px;
+            font-size: 1rem;
+        }
+
+        .dept-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: #0066b4;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            border-bottom: 2px solid transparent;
+            transition: border 0.2s;
+            align-self: flex-start;
+        }
+
+        .dept-link:hover {
+            border-bottom-color: #0066b4;
+        }
+
+        /* support services (ancillary) */
+        .support-section {
+            margin: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0b2b4a;
+        }
+
+        .section-title p {
+            color: #546e8a;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 12px auto 0;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .support-item {
+            background: white;
+            border-radius: 30px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid #e2efff;
+            transition: 0.15s;
+        }
+
+        .support-item:hover {
+            background: #edf5ff;
+            border-color: #9bc0f0;
+        }
+
+        .support-item i {
+            font-size: 2.6rem;
+            color: #0066b4;
+            margin-bottom: 16px;
+            background: #e2efff;
+            padding: 18px;
+            border-radius: 60px;
+        }
+
+        .support-item h4 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .support-item p {
+            color: #3a5677;
+        }
+
+        /* CTA for department head */
+        .dept-cta {
+            background: linear-gradient(135deg, #e3f0ff, #c8e2ff);
+            border-radius: 60px;
+            padding: 50px 40px;
+            margin: 70px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dept-cta h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #003b6a;
+            margin-bottom: 12px;
+        }
+
+        .dept-cta p {
+            font-size: 1.2rem;
+            color: #1e4f7a;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            background: #0066b4;
+            border: none;
+            padding: 18px 42px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 15px 25px -8px #0066b4;
+            transition: 0.2s;
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            background: #004b8f;
+            transform: scale(1.02);
+        }
+
+        /* footer */
+        .footer {
+            background: white;
+            border-radius: 40px 40px 0 0;
+            padding: 48px 0 24px;
+            margin-top: 70px;
+            box-shadow: 0 -10px 30px -10px rgba(0,0,0,0.02);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col p {
+            color: #456184;
+            margin: 20px 0 20px;
+            max-width: 260px;
+        }
+
+        .social-icons i {
+            font-size: 1.4rem;
+            margin-right: 18px;
+            color: #2f5275;
+            transition: color 0.2s;
+        }
+
+        .social-icons i:hover {
+            color: #0066b4;
+        }
+
+        .footer-col h5 {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            color: #0b2b4a;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: #456184;
+        }
+
+        .footer-col a:hover {
+            color: #0066b4;
+        }
+
+        .newsletter-input {
+            display: flex;
+            background: #f1f6fd;
+            border-radius: 60px;
+            padding: 6px 6px 6px 20px;
+            margin-top: 16px;
+        }
+
+        .newsletter-input input {
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            flex: 1;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .newsletter-input button {
+            background: #0066b4;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            color: #6b84a2;
+            border-top: 1px solid #dde7f2;
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 22px;
+            }
+            .dept-cta {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hospital-user"></i>
+                <span>MediCore</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#" class="active">Departments</a>
+                <a href="#">Doctors</a>
+                <a href="#">Billing</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-outline">Log in</button>
+                <button class="btn-primary">Get started</button>
+            </div>
+        </nav>
+
+        <!-- page header -->
+        <div class="page-header">
+            <h1>Clinical Departments</h1>
+            <div class="breadcrumb">
+                <a href="#">Home</a> / Departments
+            </div>
+        </div>
+
+        <!-- intro -->
+        <div class="dept-intro">
+            <h2>Specialized care, powered by one platform</h2>
+            <p>Every department has unique workflows. MediCore adapts — from ER to pharmacy, from pediatrics to finance.</p>
+        </div>
+
+        <!-- quick stats -->
+        <div class="quick-stats">
+            <div class="stat-badge"><i class="fas fa-building"></i> 24+ departments</div>
+            <div class="stat-badge"><i class="fas fa-user-md"></i> 800+ specialists</div>
+            <div class="stat-badge"><i class="fas fa-chart-line"></i> 98% workflow efficiency</div>
+        </div>
+
+        <!-- department filter tabs (visual only) -->
+        <div class="dept-tabs">
+            <span class="tab-btn active">All departments</span>
+            <span class="tab-btn">Medicine</span>
+            <span class="tab-btn">Surgery</span>
+            <span class="tab-btn">Diagnostics</span>
+            <span class="tab-btn">Support</span>
+        </div>
+
+        <!-- main departments grid -->
+        <div class="departments-grid">
+            <!-- cardiology -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-heart-pulse"></i></div>
+                <h3>Cardiology</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. Sarah V. , Chief Cardiologist</div>
+                <p class="dept-description">Complete digital solution for cath labs, ECGs, Holter monitoring, and rehab.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> Integrated imaging & reporting</li>
+                    <li><i class="fas fa-check"></i> Remote pacemaker monitoring</li>
+                    <li><i class="fas fa-check"></i> Multidisciplinary rounds</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- emergency medicine -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-truck-medical"></i></div>
+                <h3>Emergency Medicine</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. Marcus Lee, ER Director</div>
+                <p class="dept-description">High-acuity workflow: triage, trauma bay, fast-track, and observation.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> Real-time bed board</li>
+                    <li><i class="fas fa-check"></i> Ambulance integration</li>
+                    <li><i class="fas fa-check"></i> Critical care handoff</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- orthopedics -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-bone"></i></div>
+                <h3>Orthopedics</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. Alan Grant</div>
+                <p class="dept-description">Scheduling, implants inventory, and post-op rehabilitation tracking.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> Implant & prosthesis log</li>
+                    <li><i class="fas fa-check"></i> Digital X-ray integration</li>
+                    <li><i class="fas fa-check"></i> Fracture registry</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- pediatrics -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-child"></i></div>
+                <h3>Pediatrics</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. Elena M.</div>
+                <p class="dept-description">Growth charts, vaccination schedules, and family-centered tools.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> Neonatal ICU module</li>
+                    <li><i class="fas fa-check"></i> School health records</li>
+                    <li><i class="fas fa-check"></i> Parent portal access</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- neurology -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-brain"></i></div>
+                <h3>Neurology</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. Samuel Chen</div>
+                <p class="dept-description">EEG, EMG, stroke protocols, and long-term epilepsy monitoring.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> Video EEG integration</li>
+                    <li><i class="fas fa-check"></i> NIHSS scores</li>
+                    <li><i class="fas fa-check"></i> Acute stroke dashboard</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- obstetrics & gynecology -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-female"></i></div>
+                <h3>OB/GYN</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. Nina Kapoor</div>
+                <p class="dept-description">Prenatal, delivery, and postnatal workflows with partogram & fetal monitoring.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> Fetal trace archiving</li>
+                    <li><i class="fas fa-check"></i> High-risk pregnancy alerts</li>
+                    <li><i class="fas fa-check"></i> Newborn registration</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- oncology -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-ribbon"></i></div>
+                <h3>Oncology</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. James Wu</div>
+                <p class="dept-description">Chemotherapy protocols, tumor boards, and research trial matching.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> Protocol-based ordering</li>
+                    <li><i class="fas fa-check"></i> Adverse event tracking</li>
+                    <li><i class="fas fa-check"></i> Survivorship care plans</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- radiology -->
+            <div class="dept-card">
+                <div class="dept-icon"><i class="fas fa-x-ray"></i></div>
+                <h3>Radiology</h3>
+                <div class="head-doctor"><i class="fas fa-user-md"></i> Dr. Lisa Park</div>
+                <p class="dept-description">RIS/PACS integration, dose tracking, and AI-assisted reading.</p>
+                <ul class="dept-features">
+                    <li><i class="fas fa-check"></i> HL7/FHIR imaging</li>
+                    <li><i class="fas fa-check"></i> Critical finding alerts</li>
+                    <li><i class="fas fa-check"></i> Structured reporting</li>
+                </ul>
+                <a href="#" class="dept-link">Department details <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- ancillary / support departments -->
+        <div class="support-section">
+            <div class="section-title">
+                <h2>Supporting services & administration</h2>
+                <p>Every operational unit works better with MediCore.</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-item">
+                    <i class="fas fa-pills"></i>
+                    <h4>Pharmacy</h4>
+                    <p>Inventory, dispensing, and clinical checks.</p>
+                </div>
+                <div class="support-item">
+                    <i class="fas fa-flask"></i>
+                    <h4>Laboratory</h4>
+                    <p>Order entry, results, and quality control.</p>
+                </div>
+                <div class="support-item">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>Finance & Billing</h4>
+                    <p>Revenue cycle, claims, and payments.</p>
+                </div>
+                <div class="support-item">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Dietary / Nutrition</h4>
+                    <p>Patient meal plans, allergens, preferences.</p>
+                </div>
+                <div class="support-item">
+                    <i class="fas fa-broom"></i>
+                    <h4>Housekeeping</h4>
+                    <p>Bed turnover, cleaning schedules.</p>
+                </div>
+                <div class="support-item">
+                    <i class="fas fa-file-contract"></i>
+                    <h4>Medical Records</h4>
+                    <p>Release of info, scanning, and compliance.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA for department heads -->
+        <div class="dept-cta">
+            <div>
+                <h3>Looking for your department’s solution?</h3>
+                <p>Schedule a personalized walkthrough with our clinical specialists.</p>
+            </div>
+            <button class="cta-button">Talk to a specialist</button>
+        </div>
+
+        <!-- footer (consistent) -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 0;">
+                        <i class="fas fa-hospital-user" style="font-size: 1.8rem;"></i>
+                        <span style="font-size: 1.5rem;">MediCore</span>
+                    </div>
+                    <p>Modern, secure, and intuitive hospital management system.</p>
+                    <div class="social-icons">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-x-twitter"></i>
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Platform</h5>
+                    <ul>
+                        <li><a href="#">EHR</a></li>
+                        <li><a href="#">Scheduling</a></li>
+                        <li><a href="#">Billing</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Subscribe</h5>
+                    <p>Product news and resources.</p>
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Email address">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 MediCore Health Systems. All rights reserved.  |  HIPAA ready · GDPR compliant
+            </div>
+        </footer>
+    </div>
+    <!-- spacer -->
+    <div style="height: 20px;"></div>
+</body>
+</html>

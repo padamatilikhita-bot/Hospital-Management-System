@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | MediCore Hospital Management System</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f5f9ff;
+            color: #1a2b3f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* navigation (consistent) */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #0066b4;
+            background: white;
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: 0 10px 20px -8px rgba(0,102,180,0.2);
+        }
+
+        .logo span {
+            font-weight: 700;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            color: #0b2b4a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-weight: 500;
+            color: #2c3e5c;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #0066b4;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e2a41;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #0066b4;
+            color: #0066b4;
+        }
+
+        .btn-primary {
+            background: #0066b4;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 16px -6px rgba(0,102,180,0.4);
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #004b8f;
+        }
+
+        /* page header */
+        .page-header {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #0a1c32;
+            margin-bottom: 16px;
+        }
+
+        .page-header .breadcrumb {
+            color: #5c6f8c;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: #0066b4;
+            text-decoration: none;
+        }
+
+        /* services intro */
+        .services-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 20px auto 60px;
+        }
+
+        .services-intro h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0b2b4a;
+        }
+
+        .services-intro p {
+            font-size: 1.2rem;
+            color: #364d6b;
+        }
+
+        /* filter / tabs (simple category) */
+        .service-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 30px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid #cfdff0;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2d4d75;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: #0066b4;
+            color: white;
+            border-color: #0066b4;
+            box-shadow: 0 12px 20px -12px #0066b4;
+        }
+
+        /* services grid - core modules */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin: 50px 0;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 36px;
+            padding: 38px 30px;
+            box-shadow: 0 20px 30px -12px rgba(0,60,110,0.08);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0,102,180,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 32px 40px -18px #0066b480;
+            border-color: #a0c8ff;
+        }
+
+        .service-card .card-icon {
+            background: #e5f0ff;
+            width: 80px;
+            height: 80px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #0066b4;
+            margin-bottom: 28px;
+            transition: 0.2s;
+        }
+
+        .service-card:hover .card-icon {
+            background: #0066b4;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .service-card .description {
+            color: #3f5b7a;
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .feature-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2b4b70;
+        }
+
+        .feature-list i {
+            color: #0066b4;
+            font-size: 1.1rem;
+            width: 22px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: #0066b4;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            border-bottom: 2px solid transparent;
+            transition: border 0.2s;
+        }
+
+        .card-link:hover {
+            border-bottom-color: #0066b4;
+        }
+
+        /* extended / specialized services (second row) */
+        .specialized-section {
+            margin: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0b2b4a;
+        }
+
+        .section-title p {
+            color: #546e8a;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 12px auto 0;
+        }
+
+        .specialized-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .spec-card {
+            background: white;
+            border-radius: 30px;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid #dbe9fa;
+            transition: 0.15s;
+        }
+
+        .spec-card:hover {
+            background: #f1f8ff;
+            border-color: #8cb9f0;
+        }
+
+        .spec-card i {
+            font-size: 2.8rem;
+            color: #0066b4;
+            margin-bottom: 24px;
+            background: #e2efff;
+            padding: 16px;
+            border-radius: 60px;
+        }
+
+        .spec-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .spec-card p {
+            color: #3f5f83;
+        }
+
+        /* integration partners / badges */
+        .integration-row {
+            background: #e5f0fe;
+            border-radius: 80px;
+            padding: 50px 40px;
+            margin: 70px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .integration-text h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b2b4a;
+            margin-bottom: 12px;
+        }
+
+        .integration-text p {
+            color: #2f4b71;
+            font-size: 1.1rem;
+            max-width: 500px;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: white;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #0d3f6f;
+            box-shadow: 0 6px 12px rgba(0,40,70,0.06);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .badge i {
+            color: #0066b4;
+            font-size: 1.6rem;
+        }
+
+        /* cta banner */
+        .cta-banner {
+            background: #0a1f33;
+            color: white;
+            border-radius: 48px;
+            padding: 60px 48px;
+            margin: 70px 0 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background-image: radial-gradient(circle at 100% 0%, #1b4970, #0a1f33 70%);
+        }
+
+        .cta-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .cta-text p {
+            font-size: 1.2rem;
+            color: #bbd6f5;
+            max-width: 500px;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #0a1f33;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.3);
+        }
+
+        .cta-btn:hover {
+            background: #e3f0ff;
+            transform: scale(1.02);
+        }
+
+        /* footer */
+        .footer {
+            background: white;
+            border-radius: 40px 40px 0 0;
+            padding: 48px 0 24px;
+            margin-top: 70px;
+            box-shadow: 0 -10px 30px -10px rgba(0,0,0,0.02);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col p {
+            color: #456184;
+            margin: 20px 0 20px;
+            max-width: 260px;
+        }
+
+        .social-icons i {
+            font-size: 1.4rem;
+            margin-right: 18px;
+            color: #2f5275;
+            transition: color 0.2s;
+        }
+
+        .social-icons i:hover {
+            color: #0066b4;
+        }
+
+        .footer-col h5 {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            color: #0b2b4a;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: #456184;
+        }
+
+        .footer-col a:hover {
+            color: #0066b4;
+        }
+
+        .newsletter-input {
+            display: flex;
+            background: #f1f6fd;
+            border-radius: 60px;
+            padding: 6px 6px 6px 20px;
+            margin-top: 16px;
+        }
+
+        .newsletter-input input {
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            flex: 1;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .newsletter-input button {
+            background: #0066b4;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            color: #6b84a2;
+            border-top: 1px solid #dde7f2;
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 22px;
+            }
+            .integration-row {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hospital-user"></i>
+                <span>MediCore</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#" class="active">Services</a>
+                <a href="#">Patients</a>
+                <a href="#">Doctors</a>
+                <a href="#">Billing</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-outline">Log in</button>
+                <button class="btn-primary">Get started</button>
+            </div>
+        </nav>
+
+        <!-- page header -->
+        <div class="page-header">
+            <h1>Our Services</h1>
+            <div class="breadcrumb">
+                <a href="#">Home</a> / Services
+            </div>
+        </div>
+
+        <!-- intro -->
+        <div class="services-intro">
+            <h2>Complete digital infrastructure for modern hospitals</h2>
+            <p>From patient intake to revenue cycle management — all modules work together seamlessly, or as standalone solutions.</p>
+        </div>
+
+        <!-- filter tabs (visual / no js) -->
+        <div class="service-tabs">
+            <span class="tab-btn active">All modules</span>
+            <span class="tab-btn">Clinical</span>
+            <span class="tab-btn">Administrative</span>
+            <span class="tab-btn">Financial</span>
+            <span class="tab-btn">Analytics</span>
+        </div>
+
+        <!-- main services grid (core modules) -->
+        <div class="services-grid">
+            <!-- 1. EHR -->
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-notes-medical"></i></div>
+                <h3>Electronic Health Records</h3>
+                <p class="description">Comprehensive, interoperable EHR with intuitive interface.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Secure, role-based access</li>
+                    <li><i class="fas fa-check-circle"></i> Lab & imaging integration</li>
+                    <li><i class="fas fa-check-circle"></i> Voice-enabled dictation</li>
+                </ul>
+                <a href="#" class="card-link">Explore EHR <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- 2. Appointment scheduling -->
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>Smart Scheduling</h3>
+                <p class="description">Multi-resource scheduling for doctors, theatres, and equipment.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Patient self-booking</li>
+                    <li><i class="fas fa-check-circle"></i> Automated reminders</li>
+                    <li><i class="fas fa-check-circle"></i> Waitlist management</li>
+                </ul>
+                <a href="#" class="card-link">Explore Scheduling <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- 3. Billing & Revenue -->
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>Billing & RCM</h3>
+                <p class="description">End-to-end revenue cycle management with insurance integration.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Automated coding & claims</li>
+                    <li><i class="fas fa-check-circle"></i> Real-time eligibility</li>
+                    <li><i class="fas fa-check-circle"></i> Payment portals</li>
+                </ul>
+                <a href="#" class="card-link">Explore Billing <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- 4. Pharmacy & Inventory -->
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-pills"></i></div>
+                <h3>Pharmacy & Inventory</h3>
+                <p class="description">Track medications, supplies, and automate reordering.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Expiry alerts</li>
+                    <li><i class="fas fa-check-circle"></i> Narcotic tracking</li>
+                    <li><i class="fas fa-check-circle"></i> Supplier management</li>
+                </ul>
+                <a href="#" class="card-link">Explore Pharmacy <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- 5. Lab Information System -->
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-flask"></i></div>
+                <h3>Lab Information System</h3>
+                <p class="description">Seamless order entry, result management, and interface with analyzers.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Barcode labeling</li>
+                    <li><i class="fas fa-check-circle"></i> Critical value alerts</li>
+                    <li><i class="fas fa-check-circle"></i> Reference ranges</li>
+                </ul>
+                <a href="#" class="card-link">Explore LIS <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <!-- 6. Patient Portal -->
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-user-circle"></i></div>
+                <h3>Patient Portal</h3>
+                <p class="description">Engage patients with access to records, appointments, and payments.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Secure messaging</li>
+                    <li><i class="fas fa-check-circle"></i> e- prescriptions</li>
+                    <li><i class="fas fa-check-circle"></i> Telehealth integration</li>
+                </ul>
+                <a href="#" class="card-link">Explore Portal <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- specialized / additional services -->
+        <div class="specialized-section">
+            <div class="section-title">
+                <h2>Specialized modules</h2>
+                <p>Designed for specific departments and workflows.</p>
+            </div>
+            <div class="specialized-grid">
+                <div class="spec-card">
+                    <i class="fas fa-bed-pulse"></i>
+                    <h4>Ward Management</h4>
+                    <p>Bed occupancy, transfers, housekeeping, and real-time dashboard.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-truck-medical"></i>
+                    <h4>Ambulance & ED</h4>
+                    <p>Dispatch, triage, and emergency department flow.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-heart-pulse"></i>
+                    <h4>ICU/Critical Care</h4>
+                    <p>Vitals integration, nursing charts, and e-ICU handoff.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h4>OPD Management</h4>
+                    <p>Queue management, walk-ins, and follow-up scheduling.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <h4>Operational Analytics</h4>
+                    <p>Custom KPIs, length of stay, readmission dashboards.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-robot"></i>
+                    <h4>AI-assisted Coding</h4>
+                    <p>Automated medical coding and compliance suggestions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- integration ecosystem -->
+        <div class="integration-row">
+            <div class="integration-text">
+                <h3>Seamless integrations</h3>
+                <p>We connect with your existing tools, devices, and national registries.</p>
+            </div>
+            <div class="badge-group">
+                <span class="badge"><i class="fas fa-database"></i> HL7/FHIR</span>
+                <span class="badge"><i class="fas fa-cloud"></i> AWS/Azure</span>
+                <span class="badge"><i class="fas fa-microscope"></i> Lab devices</span>
+                <span class="badge"><i class="fas fa-credit-card"></i> Payment gateways</span>
+            </div>
+        </div>
+
+        <!-- why choose us (small feature list) -->
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin: 50px 0;">
+            <div style="display: flex; align-items: center; gap: 16px; background: white; padding: 20px 32px; border-radius: 80px; box-shadow: 0 6px 14px #d9e6f5;">
+                <i class="fas fa-shield-alt" style="font-size: 2rem; color:#0066b4;"></i>
+                <span style="font-weight:600;">HIPAA & GDPR compliant</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; background: white; padding: 20px 32px; border-radius: 80px; box-shadow: 0 6px 14px #d9e6f5;">
+                <i class="fas fa-clock" style="font-size: 2rem; color:#0066b4;"></i>
+                <span style="font-weight:600;">99.9% uptime, 24/7 support</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; background: white; padding: 20px 32px; border-radius: 80px; box-shadow: 0 6px 14px #d9e6f5;">
+                <i class="fas fa-mobile-screen" style="font-size: 2rem; color:#0066b4;"></i>
+                <span style="font-weight:600;">Mobile-first, offline capable</span>
+            </div>
+        </div>
+
+        <!-- call to action -->
+        <div class="cta-banner">
+            <div class="cta-text">
+                <h2>Customize your solution</h2>
+                <p>Pick and choose modules, or go fully integrated. Talk to our team.</p>
+            </div>
+            <button class="cta-btn">Build your package →</button>
+        </div>
+
+        <!-- footer -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 0;">
+                        <i class="fas fa-hospital-user" style="font-size: 1.8rem;"></i>
+                        <span style="font-size: 1.5rem;">MediCore</span>
+                    </div>
+                    <p>Modern, secure, and intuitive hospital management system.</p>
+                    <div class="social-icons">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-x-twitter"></i>
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Platform</h5>
+                    <ul>
+                        <li><a href="#">EHR</a></li>
+                        <li><a href="#">Scheduling</a></li>
+                        <li><a href="#">Billing</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Subscribe</h5>
+                    <p>Product news and resources.</p>
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Email address">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 MediCore Health Systems. All rights reserved.  |  HIPAA ready · GDPR compliant
+            </div>
+        </footer>
+    </div>
+    <!-- spacer -->
+    <div style="height: 20px;"></div>
+</body>
+</html>
